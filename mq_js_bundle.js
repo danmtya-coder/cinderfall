@@ -70,6 +70,48 @@ const version=2,canvas=document.querySelector("#glcanvas");var gl,wasm_memory,an
 })();
 
 ;(function () {
+  var E = importObject.env, COMPILE = 35713, LIE = 35714, FINI = 37297;
+  var prets = [], sources = {}, remis = {}, attaches = {}, ext = null, lu = false;
+  var poser = E.glShaderSource, compiler = E.glCompileShader, etat = E.glGetShaderiv, attacher = E.glAttachShader, lier = E.glLinkProgram;
+  function nuanceur(genre, texte) { var n = gl.createShader(genre); gl.shaderSource(n, texte); gl.compileShader(n); return n; }
+  function connu(texte) { return prets.some(function (x) { return x.vs === texte || x.fs === texte; }); }
+  E.cf_nuanceur = function (v, nv, f, nf) {
+    try {
+      var x = { vs: UTF8ToString(v, nv), fs: UTF8ToString(f, nf), fini: false };
+      x.v = nuanceur(gl.VERTEX_SHADER, x.vs); x.f = nuanceur(gl.FRAGMENT_SHADER, x.fs); x.p = gl.createProgram();
+      gl.attachShader(x.p, x.v); gl.attachShader(x.p, x.f); gl.linkProgram(x.p);
+      prets.push(x);
+    } catch (e) { console.warn('nuanceur non lancé : ' + e); }
+  };
+  E.cf_nuanceurs_attente = function () {
+    if (!lu) { lu = true; ext = gl.getExtension('KHR_parallel_shader_compile'); }
+    if (!ext) return -1;
+    prets.forEach(function (x) { if (!x.fini) x.fini = !!gl.getProgramParameter(x.p, FINI); });
+    return prets.filter(function (x) { return !x.fini; }).length;
+  };
+  E.glShaderSource = function (n, c, t, l) { sources[n] = GL.getSource(n, c, t, l); poser(n, c, t, l); };
+  E.glCompileShader = function (n) { if (connu(sources[n])) remis[n] = true; else compiler(n); };
+  E.glGetShaderiv = function (n, quoi, ou) { if (remis[n] && quoi === COMPILE) getArray(ou, Int32Array, 1)[0] = 1; else etat(n, quoi, ou); };
+  E.glAttachShader = function (p, n) { (attaches[p] = attaches[p] || []).push(n); attacher(p, n); };
+  E.glLinkProgram = function (p) {
+    var a = attaches[p] || [], i = -1;
+    prets.some(function (x, k) { if (a.length === 2 && x.vs === sources[a[0]] && x.fs === sources[a[1]]) i = k; return i >= 0; });
+    delete attaches[p];
+    if (i < 0) {
+      // pas lancé d'avance : la compilation remise se fait maintenant, puis la liaison, comme avant
+      a.forEach(function (n) { if (remis[n]) compiler(n); delete remis[n]; delete sources[n]; });
+      return lier(p);
+    }
+    var x = prets.splice(i, 1)[0];
+    gl.deleteProgram(GL.programs[p]); gl.deleteShader(GL.shaders[a[0]]); gl.deleteShader(GL.shaders[a[1]]);
+    x.p.name = p; GL.programs[p] = x.p; GL.shaders[a[0]] = x.v; GL.shaders[a[1]] = x.f;
+    a.forEach(function (n) { delete remis[n]; delete sources[n]; });
+    if (!gl.getProgramParameter(x.p, LIE)) console.error('nuanceur : ' + [gl.getProgramInfoLog(x.p), gl.getShaderInfoLog(x.v), gl.getShaderInfoLog(x.f)].filter(Boolean).join(' / '));
+    GL.populateUniformTable(p);
+  };
+})();
+
+;(function () {
   var etat = window.__sylveSon;
   if (!etat || typeof miniquad_add_plugin !== 'function') return;
   miniquad_add_plugin({ name: 'macroquad_audio', version: 1, register_plugin: function (io) {

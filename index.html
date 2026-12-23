@@ -95,6 +95,7 @@
   #voile button { font: 600 16px system-ui, sans-serif; min-height: 44px; min-width: 96px; padding: 0 16px; border-radius: 8px;
     border: 2px solid #0b5f6e; background: #fff; color: #0b5f6e; cursor: pointer; }
   #voile button.vif { background: #0b5f6e; color: #fff; }
+  #voile button:disabled { opacity: .45; cursor: default; }
   #voile-fait { font-weight: 600; color: #0b5f6e; }
 </style>
 </head>
@@ -103,10 +104,10 @@
 <div id="sz" aria-hidden="true"></div>
 <!-- I18N-01 : les textes de la page dans chaque langue (clés page.* de rust/assets/textes/<langue>.json), inscrits par
      tools/build-rust-web.js à la place du repère. Sans eux, la page garde son français (écrit ci-dessous, le même que la table). -->
-<script id="cf-textes" type="application/json">{"fr":{"page.tourne":"Tourne ton téléphone pour jouer","page.tourne.attente":"la nuit t'attend","page.eveil":"La Sylve s'éveille…","page.lent":"Ton navigateur dessine sans accélération graphique : le jeu risque d'être lent. Tu peux l'activer dans ses réglages (« accélération matérielle »).","page.lent.ok":"Compris","page.cadre":"Ce jeu ne se joue pas encastré dans un autre site.","page.cadre.lien":"Ouvrir la version officielle","page.droits":"© 2026 danmtya-coder — tous droits réservés","page.copie":"Copie non autorisée : ce jeu est une œuvre protégée.","page.copie.lien":"Joue à la version officielle","page.copie.code":"Tu joues déjà sur la version officielle ? Ce code nous aide à comprendre :","page.copier_code":"Copier le code","page.fige.titre":"La Sylve s'est figée","page.fige.msg":"Ce n'est pas ta faute. Recharge la page : ton Carnet et tes réglages sont gardés.","page.fige.code":"Si ça recommence, ce code aide à trouver la cause :","page.fige.recharger":"Recharger","page.fige.w":"Ce navigateur ne sait pas faire tourner le jeu (WebAssembly). Essaie un navigateur récent.","page.fige.l.titre":"La Sylve s'est assoupie","page.fige.l.msg":"Le téléphone a repris la mémoire graphique. Touche pour la réveiller : ton Carnet et tes réglages sont gardés.","page.fige.l.bouton":"Réveiller","page.fige.g":"Le jeu a besoin de l'accélération graphique (WebGL). Active-la dans les réglages du navigateur, ou essaie un autre navigateur.","page.fige.n":"Le jeu n'a pas pu arriver jusqu'ici. Vérifie ta connexion, puis recharge : ton Carnet et tes réglages sont gardés.","page.manifeste.description":"Une petite lueur, une nuit qui n'en finit pas, et une meute de braises qui grandit. Bâtis, fortifie, tiens jusqu'à l'aube.","page.apercu.titre":"Tiens jusqu'à l'aube","page.apercu.description":"Une petite lumière bâtit un labyrinthe pour tenir jusqu'à l'aube. Dans ton navigateur, sans compte."},"en":{"page.tourne":"Turn your phone to play","page.tourne.attente":"the night is waiting for you","page.eveil":"The Sylve is waking up…","page.lent":"Your browser draws without graphics acceleration: the game may be slow. You can turn it on in its settings (“hardware acceleration”).","page.lent.ok":"Got it","page.cadre":"This game can't be played inside another website.","page.cadre.lien":"Open the official version","page.droits":"© 2026 danmtya-coder — all rights reserved","page.copie":"Unauthorized copy: this game is a protected work.","page.copie.lien":"Play the official version","page.copie.code":"Already playing the official version? This code helps us understand:","page.copier_code":"Copy the code","page.fige.titre":"The Sylve has frozen","page.fige.msg":"It's not your fault. Reload the page: your Field Notes and settings are kept.","page.fige.code":"If it happens again, this code helps find the cause:","page.fige.recharger":"Reload","page.fige.w":"This browser can't run the game (WebAssembly). Try a recent browser.","page.fige.l.titre":"The Sylve has dozed off","page.fige.l.msg":"The phone took back the graphics memory. Tap to wake it up: your Field Notes and settings are kept.","page.fige.l.bouton":"Wake up","page.fige.g":"The game needs graphics acceleration (WebGL). Turn it on in the browser settings, or try another browser.","page.fige.n":"The game could not get here. Check your connection, then reload: your Field Notes and settings are kept.","page.manifeste.description":"A small Glimmer, a night that never ends, and a pack of Embers that keeps growing. Build, fortify, hold till dawn.","page.apercu.titre":"Hold till dawn","page.apercu.description":"A small light builds a maze to hold out until dawn. Plays in your browser, no account."}}</script>
+<script id="cf-textes" type="application/json">{"fr":{"page.tourne":"Tourne ton téléphone pour jouer","page.tourne.attente":"la nuit t'attend","page.eveil":"La Sylve s'éveille…","page.voile.firefox":"Avec Firefox, cette liaison échoue souvent : ouvre plutôt cette page dans Chrome, Edge ou Safari.","page.lent":"Ton navigateur dessine sans accélération graphique : le jeu risque d'être lent. Tu peux l'activer dans ses réglages (« accélération matérielle »).","page.lent.ok":"Compris","page.cadre":"Ce jeu ne se joue pas encastré dans un autre site.","page.cadre.lien":"Ouvrir la version officielle","page.droits":"© 2026 danmtya-coder — tous droits réservés","page.copie":"Copie non autorisée : ce jeu est une œuvre protégée.","page.copie.lien":"Joue à la version officielle","page.copie.code":"Tu joues déjà sur la version officielle ? Ce code nous aide à comprendre :","page.copier_code":"Copier le code","page.fige.titre":"La Sylve s'est figée","page.fige.msg":"Ce n'est pas ta faute. Recharge la page : ton Carnet et tes réglages sont gardés.","page.fige.code":"Si ça recommence, ce code aide à trouver la cause :","page.fige.recharger":"Recharger","page.fige.w":"Ce navigateur ne sait pas faire tourner le jeu (WebAssembly). Essaie un navigateur récent.","page.fige.l.titre":"La Sylve s'est assoupie","page.fige.l.msg":"Le téléphone a repris la mémoire graphique. Touche pour la réveiller : ton Carnet et tes réglages sont gardés.","page.fige.l.bouton":"Réveiller","page.fige.g":"Le jeu a besoin de l'accélération graphique (WebGL). Active-la dans les réglages du navigateur, ou essaie un autre navigateur.","page.fige.n":"Le jeu n'a pas pu arriver jusqu'ici. Vérifie ta connexion, puis recharge : ton Carnet et tes réglages sont gardés.","page.manifeste.description":"Une petite lueur, une nuit qui n'en finit pas, et une meute de braises qui grandit. Bâtis, fortifie, tiens jusqu'à l'aube.","page.apercu.titre":"Tiens jusqu'à l'aube","page.apercu.description":"Une petite lumière bâtit un labyrinthe pour tenir jusqu'à l'aube. Dans ton navigateur, sans compte."},"en":{"page.tourne":"Turn your phone to play","page.tourne.attente":"the night is waiting for you","page.eveil":"The Sylve is waking up…","page.voile.firefox":"In Firefox, this link often doesn't hold: open this page in Chrome, Edge or Safari instead.","page.lent":"Your browser draws without graphics acceleration: the game may be slow. You can turn it on in its settings (“hardware acceleration”).","page.lent.ok":"Got it","page.cadre":"This game can't be played inside another website.","page.cadre.lien":"Open the official version","page.droits":"© 2026 danmtya-coder — all rights reserved","page.copie":"Unauthorized copy: this game is a protected work.","page.copie.lien":"Play the official version","page.copie.code":"Already playing the official version? This code helps us understand:","page.copier_code":"Copy the code","page.fige.titre":"The Sylve has frozen","page.fige.msg":"It's not your fault. Reload the page: your Field Notes and settings are kept.","page.fige.code":"If it happens again, this code helps find the cause:","page.fige.recharger":"Reload","page.fige.w":"This browser can't run the game (WebAssembly). Try a recent browser.","page.fige.l.titre":"The Sylve has dozed off","page.fige.l.msg":"The phone took back the graphics memory. Tap to wake it up: your Field Notes and settings are kept.","page.fige.l.bouton":"Wake up","page.fige.g":"The game needs graphics acceleration (WebGL). Turn it on in the browser settings, or try another browser.","page.fige.n":"The game could not get here. Check your connection, then reload: your Field Notes and settings are kept.","page.manifeste.description":"A small Glimmer, a night that never ends, and a pack of Embers that keeps growing. Build, fortify, hold till dawn.","page.apercu.titre":"Hold till dawn","page.apercu.description":"A small light builds a maze to hold out until dawn. Plays in your browser, no account."}}</script>
 <div id="turn" role="status">
   <svg viewBox="0 0 120 120" aria-hidden="true"><g class="ph"><rect x="38" y="14" width="44" height="92" rx="9" fill="none" stroke="#8ff3ff" stroke-width="5"/><circle cx="60" cy="94" r="4" fill="#8ff3ff"/></g><path d="M96 70a38 38 0 0 1-20 30" fill="none" stroke="#ffb35a" stroke-width="5" stroke-linecap="round"/><path d="M70 96l7 5 1-9" fill="none" stroke="#ffb35a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <div><span data-t="page.tourne">Tourne ton téléphone pour jouer</span><br><small style="opacity:.7;font-weight:400" data-t="page.tourne.attente">la nuit t'attend</small></div>
+  <div><span data-t="page.tourne">Tourne ton téléphone pour jouer</span><br><small id="turn-attente" style="opacity:.7;font-weight:400" data-t="page.tourne.attente">la nuit t'attend</small></div>
 </div>
 <div id="eveil" role="status">
   <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#8ff3ff" opacity=".08"/><circle cx="60" cy="60" r="28" fill="#8ff3ff" opacity=".14"/><circle cx="60" cy="60" r="12" fill="#e6fdff"/></svg>
@@ -130,6 +131,7 @@
   <div class="boite">
     <h2 id="voile-titre"></h2>
     <p id="voile-aide"></p>
+    <p id="voile-nav" style="display:none;font-weight:600" data-t="page.voile.firefox">Avec Firefox, cette liaison échoue souvent : ouvre plutôt cette page dans Chrome, Edge ou Safari.</p>
     <textarea id="voile-texte" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
     <div class="rang"><button id="voile-b0" type="button"></button><button id="voile-b1" type="button" class="vif"></button><button id="voile-b2" type="button"></button><span id="voile-fait" role="status"></span></div>
   </div>
@@ -276,7 +278,7 @@
   } catch (e) {}
 })();
 </script>
-<script src="mq_js_bundle.js?v=8340fe4ebce6"></script>
+<script src="mq_js_bundle.js?v=b33d32e6e995"></script>
 <script>
 /* SYLVELIGHT © 2026 danmtya-coder — tous droits réservés. ADR-012 : le jeu lit ici l'adresse qui le sert (0 = verrouillé). */
 miniquad_add_plugin({ name: "cf_host", version: 1, register_plugin: function (o) {
@@ -343,6 +345,8 @@ miniquad_add_plugin({ name: "cf_store", version: 1, register_plugin: function (o
 // par U+001F, tous lus dans sa table de libellés) et lit ce qui a été collé. Mode 1 : donner un texte (Copier, Partager
 // — la feuille du système —, Fermer) ; mode 2 : en recevoir un (Coller, Reprendre, Annuler). Rien ne part de la page :
 // copier, partager et coller sont des gestes du joueur. État : −1 pas de voile, 0 ouvert, 1 validé, 2 refermé.
+// RONDE-15a (ADR-064) : mode 3, inviter — le champ montre l'invitation (Copier, Partager) et reçoit, dans le même champ,
+// le code de retour de l'amie (Coller, Relier ; Annuler) ; ses deux boutons de plus (b3, b4) suivent le mot « fait ».
 miniquad_add_plugin({ name: "cf_voile", version: 1, register_plugin: function (o) {
   var buf = "", etat = -1, colle = "", MAX = 524289;
   function el(id) { return document.getElementById(id); }
@@ -352,31 +356,51 @@ miniquad_add_plugin({ name: "cf_voile", version: 1, register_plugin: function (o
   }
   o.env.cf_voile_clear = function () { buf = ""; };
   o.env.cf_voile_push = function (c) { buf += String.fromCharCode(c); };
+  // modes : 1 donner un texte (Copier, Partager, Fermer) ; 2 recevoir un texte collé (Coller, Reprendre, Annuler) ;
+  // RONDE-15a (ADR-064, correction B) : 3 l'invitation de l'hôte (Copier en principal, Partager si la page le sait,
+  // « C'est envoyé » rendu comme un texte vide) ; 4 le code de l'amie (un champ vide ; Coller en principal tant qu'il
+  // est vide, Relier en principal dès qu'il contient quelque chose et éteint sinon ; « Revoir l'invitation » : état 3) ;
+  // R4 : 5 le code de l'invitée (le mode 1, Copier en principal)
   o.env.cf_voile_ouvrir = function (mode) {
     var v = el("voile"), ta = el("voile-texte");
     if (!v || !ta) { etat = -1; return; }
-    var f = buf.split("\u001f"), recevoir = mode === 2, fait = el("voile-fait"), b = [el("voile-b0"), el("voile-b1"), el("voile-b2")];
+    var f = buf.split("\u001f"), recevoir = mode === 2 || mode === 4, inviter = mode === 3, code = mode === 4, fait = el("voile-fait"), b = [el("voile-b0"), el("voile-b1"), el("voile-b2")];
     el("voile-titre").textContent = f[0] || ""; el("voile-aide").textContent = f[1] || "";
     ta.value = recevoir ? "" : (f[2] || ""); ta.readOnly = !recevoir; fait.textContent = ""; colle = "";
-    for (var i = 0; i < 3; i++) b[i].textContent = f[3 + i] || "";
+    // SORTIE-02 : Firefox abandonne pour de bon une connexion restée sans réponse le temps d'échanger le code (rien ne la
+    // réveille) : le dire avant que l'invitation ou le code ne parte
+    try { el("voile-nav").style.display = (inviter || mode === 5) && /Firefox\//.test(navigator.userAgent) ? "" : "none"; } catch (x) {}
+    for (var i = 0; i < 3; i++) { b[i].textContent = f[3 + i] || ""; b[i].disabled = false; }
     var partage = false, lire = false;
     try { partage = !recevoir && !!navigator.share; lire = recevoir && !!(navigator.clipboard && navigator.clipboard.readText); } catch (x) {}
     b[0].style.display = recevoir && !lire ? "none" : "";
     b[1].style.display = !recevoir && !partage ? "none" : "";
+    // le bouton principal : Copier (1, 3), Partager ou Reprendre (1, 2), Coller puis Relier (4)
+    var plein = function () { return String(ta.value || "").replace(/\s+/g, "") !== ""; };
+    var vif = function () {
+      b[0].className = inviter || mode === 5 || (code && !plein()) ? "vif" : "";
+      b[1].className = (mode === 1 || mode === 2 || (code && plein())) ? "vif" : "";
+      b[2].className = "";
+      if (code) b[1].disabled = !plein();
+    };
+    ta.oninput = vif; vif();
+    var lireColle = function () { try { navigator.clipboard.readText().then(function (t) { ta.value = String(t || "").slice(0, MAX); vif(); }).catch(function () {}); } catch (x) {} };
     b[0].onclick = function () {
-      if (recevoir) { try { navigator.clipboard.readText().then(function (t) { ta.value = String(t || "").slice(0, MAX); }).catch(function () {}); } catch (x) {} return; }
+      if (recevoir) { lireColle(); return; }
       var dit = function () { fait.textContent = f[6] || ""; };
       try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (x) {}
       var vieux = function () { try { if (document.execCommand("copy")) dit(); } catch (y) {} };
       try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(dit).catch(vieux); else vieux(); } catch (x) { vieux(); }
     };
     b[1].onclick = function () {
-      if (recevoir) { colle = String(ta.value || "").slice(0, MAX); fermer(1); return; }
+      if (recevoir) { if (code && !plein()) return; colle = String(ta.value || "").slice(0, MAX); fermer(1); return; }
       try { navigator.share({ text: ta.value }).catch(function () {}); } catch (x) {}
     };
-    b[2].onclick = function () { fermer(2); };
+    b[2].onclick = function () { if (inviter) { colle = ""; fermer(1); } else fermer(code ? 3 : 2); };
     etat = 0; v.className = "on";
   };
+  // RONDE-15a (correction C) : le jeu referme le voile de lui-même (les canaux se sont ouverts)
+  o.env.cf_voile_fermer = function () { if (etat === 0) fermer(2); };
   o.env.cf_voile_etat = function () { return etat; };
   o.env.cf_voile_len = function () { return colle.length; };
   o.env.cf_voile_at = function (i) { return colle.charCodeAt(i) | 0; };
@@ -501,6 +525,9 @@ miniquad_add_plugin({ name: "cf_view", version: 1, register_plugin: function (o)
   // signalée en millièmes, pour le banc mobile (window.__cf_peinture, de 0 à 1)
   o.env.cf_coarse = function () { try { return window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? 1 : 0; } catch (e) { return 0; } };
   o.env.cf_paint = function (p) { window.__cf_peinture = p / 1000; };
+  // IMG-01 (suite) : la Cendre la plus proche de la Lueur (en cases, null : aucune) et les vagues lancées, lues par
+  // l'outil de captures (la meute au contact se dit par l'état du jeu) ; en lecture seule
+  o.env.cf_meute = function (d, v) { window.__cf_meute = d >= 4294967295 ? null : d / 100; window.__cf_vagues = v; };
   // TEL-02 : les marges de sécurité (0 haut, 1 droite, 2 bas, 3 gauche ; en centièmes de px CSS), relues après un
   // changement de taille ou d'orientation. window.__cf_marges_simulees ([haut, droite, bas, gauche]) : celles qu'une
   // fumée simule (un navigateur de bureau n'en a pas).
@@ -532,11 +559,257 @@ miniquad_add_plugin({ name: "cf_view", version: 1, register_plugin: function (o)
   var ui = null;
   o.env.cf_ui_vider = function (x, y, w, h) { ui = { zone: [x, y, w, h], boutons: [] }; };
   o.env.cf_ui_bouton = function (x, y, w, h) { if (ui) ui.boutons.push([x, y, w, h]); };
-  // CMD-02 : les ouvrages de la partie (Ruches, tourelles, tourelles étouffées), pour la fumée : window.__cf_ouvrages
-  o.env.cf_ouvrages = function (r, t, e) { window.__cf_ouvrages = { ruches: r, tourelles: t, etouffees: e }; };
+  // CMD-02 : les ouvrages de la partie (Ruches, tourelles, tourelles étouffées ; CMD-03 : leurs niveaux montés), pour la
+  // fumée : window.__cf_ouvrages
+  o.env.cf_ouvrages = function (r, t, e, n) { window.__cf_ouvrages = { ruches: r, tourelles: t, etouffees: e, niveaux: n }; };
   o.env.cf_ui_clore = function (e) { if (ui) { ui.ecran = ["", "titre", "nuit", "voile", "fin", "touches"][e] || ""; window.__cf_ui = ui; } };
 } });
-load("cinderfall.wasm?v=8340fe4ebce6");
+// RONDE-13 (ADR-062) : les pas verrouillés entre deux fenêtres d'un même poste, par un BroadcastChannel (aucun réseau).
+// RONDE-14 (ADR-063) : entre deux machines, une connexion WebRTC à deux canaux de données (les trames sans garantie, les
+// décisions sûres et ordonnées) ; l'offre et la réponse passent à la main (l'invitation, le code de retour : le jeu les
+// réduit et les relit, invitation.rs). Seule la construction d'audit appelle ces fonctions (le jeu livré ne les importe
+// pas : aucune connexion ne s'ouvre d'elle-même) ; window.__cf_lien_ouvertures compte les canaux et les connexions
+// ouverts (0 en solo, lu par la fumée). Ce qui vient de l'autre page est hostile : un message plus grand que la borne de
+// la table est jeté et compté (window.__cf_lien_jetes), la file de réception est bornée ; le texte d'un lien ou d'un
+// code n'est jamais écrit dans la page ni journalisé. Une fenêtre qui passe en arrière-plan ne peint plus d'image : la
+// page envoie alors d'elle-même le message que le jeu a préparé à la dernière image (la pause commune) ; une fenêtre qui
+// se ferme, de même, dit adieu (l'autre la déclare absente et continue).
+miniquad_add_plugin({ name: "cf_lien", version: 1, register_plugin: function (o) {
+  var bc = null, rtc = null, file = [], cache = false, siCachee = null, siFermee = null, entree = null;
+  var MAXM = 16384, MAXF = 8192;
+  window.__cf_lien_ouvertures = 0;
+  window.__cf_lien_jetes = 0;
+  function oct(p, n) { return new Uint8Array(wasm_memory.buffer, p, n).slice(); }
+  function texte(p, n) { return new TextDecoder().decode(oct(p, n)); }
+  // la file de réception, bornée : pleine, une trame (répétée jusqu'à l'accusé) cède sa place à une décision ; sinon
+  // le message est jeté et compté
+  function poser(v, b) {
+    if (b.length > MAXM) { window.__cf_lien_jetes += 1; return; }
+    if (file.length >= MAXF) {
+      var i = v === 2 ? file.findIndex(function (d) { return d.v === 1; }) : -1;
+      if (i < 0) { window.__cf_lien_jetes += 1; return; }
+      file.splice(i, 1); window.__cf_lien_jetes += 1;
+    }
+    file.push({ v: v, b: b });
+  }
+  function brut(v, b) { var c = rtc && (v === 2 ? rtc.s : rtc.t); if (c && c.readyState === "open") { try { c.send(b); } catch (e) {} } }
+  // l'envoi entre deux machines ; un réseau imité (construction d'audit) retarde chaque message et perd des trames
+  function envoi(v, b) {
+    if (!rtc || rtc.coupe || b.length > MAXM) return;
+    var im = rtc.imite;
+    if (!im) return brut(v, b);
+    if (v === 1 && Math.random() < im[2]) return;
+    var t = performance.now() + Math.max(0, im[0] + (Math.random() * 2 - 1) * im[1]);
+    if (v !== 2) { setTimeout(function () { brut(v, b); }, t - performance.now()); return; }
+    // RONDE-15a (P7) : la voie sûre d'un vrai canal est ordonnée ; l'imitation aussi, par construction — une file, vidée
+    // dans l'ordre où les messages ont été posés (des minuteries indépendantes s'inversaient : le délai est tronqué à la
+    // milliseconde entière, deux messages visant la même heure pouvaient partir à rebours)
+    var r = rtc;
+    t = Math.max(t, r.derniere); r.derniere = t;
+    r.sures = r.sures || [];
+    r.sures.push({ t: t, b: b });
+    if (r.sures.length === 1) pomper(r);
+  }
+  function pomper(r) {
+    if (!r.sures.length) return;
+    setTimeout(function () {
+      while (r.sures.length && r.sures[0].t <= performance.now() + 0.5) { var m = r.sures.shift(); if (!r.coupe && rtc === r) brut(2, m.b); }
+      pomper(r);
+    }, Math.max(0, r.sures[0].t - performance.now()));
+  }
+  function envoyer(v, b) {
+    if (bc) { try { bc.postMessage({ v: v, b: b }); } catch (e) {} } else envoi(v, b);
+  }
+  try {
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) return;
+      cache = true;
+      if (siCachee) envoyer(2, siCachee);
+    });
+    // une fenêtre qui se ferme le dit (sinon la pause qu'elle vient de demander en se cachant ne finirait jamais)
+    window.addEventListener("pagehide", function () { if (siFermee) { if (bc) envoyer(2, siFermee); else brut(2, siFermee); } });
+  } catch (e) {}
+  // SORTIE-02 : une invitation collée dans un onglet où le jeu est déjà ouvert ne change que le fragment ; la page se recharge
+  // pour la lire, sauf si une liaison est en cours. L'invitée qui attend encore (ses canaux jamais ouverts) la lit aussi :
+  // c'est la nouvelle invitation que l'hôte lui envoie quand la première n'a pas marché
+  try { window.addEventListener("hashchange", function () { if (!bc && (!rtc || (!rtc.hote && !rtc.ouverts)) && /[#&]o=/.test(location.hash)) location.reload(); }); } catch (e) {}
+  o.env.cf_lien_regler = function (p, n) {
+    try { var c = JSON.parse(texte(p, n)); MAXM = c.max | 0 || MAXM; MAXF = c.file | 0 || MAXF; } catch (e) {}
+  };
+  o.env.cf_lien_ouvrir = function (p, n) {
+    if (rtc) return 0;
+    try { bc = new BroadcastChannel("cf_lien_" + texte(p, n)); } catch (e) { bc = null; return 0; }
+    window.__cf_lien_ouvertures += 1;
+    bc.onmessage = function (ev) { var d = ev.data; if (d && (d.v === 1 || d.v === 2) && d.b instanceof Uint8Array) poser(d.v, d.b); };
+    return 1;
+  };
+  // l'aller-retour : quelques échos sur la voie sûre une fois les canaux ouverts (0xF0 / 0xF1 en tête : jamais un
+  // message du jeu, qui commence par son genre, 1 à 13) ; la médiane, en ms
+  function echos() {
+    var k = 0;
+    (function un() {
+      if (!rtc || rtc.coupe || k >= rtc.pings) return;
+      rtc.depuis[k] = performance.now();
+      envoi(2, new Uint8Array([0xf0, k]));
+      k += 1;
+      setTimeout(un, 120);
+    })();
+  }
+  // SORTIE-02 : à plusieurs, la page qui couvre un téléphone debout ne dit plus « la nuit t'attend » (une amie peut reprendre)
+  function attente(b) { try { document.getElementById("turn-attente").style.visibility = b ? "" : "hidden"; } catch (e) {} }
+  function recu(v, d) {
+    if (!(d instanceof ArrayBuffer)) { window.__cf_lien_jetes += 1; return; }
+    var b = new Uint8Array(d);
+    if (b.length === 2 && b[0] === 0xf0) { if (rtc.echos++ < 4 * rtc.pings) envoi(2, new Uint8Array([0xf1, b[1]])); return; }
+    if (b.length === 2 && b[0] === 0xf1) {
+      var t0 = rtc.depuis[b[1]];
+      if (t0 !== undefined) { delete rtc.depuis[b[1]]; rtc.rtts.push(performance.now() - t0); }
+      if (rtc.rtts.length >= rtc.pings && rtc.rtt < 0) { var r = rtc.rtts.slice().sort(function (x, y) { return x - y; }); rtc.rtt = r[Math.floor(r.length / 2)]; }
+      return;
+    }
+    poser(v, b);
+  }
+  o.env.cf_lien_rtc = function (hote, p, n) {
+    if (rtc || bc || typeof RTCPeerConnection !== "function") return 0;
+    var c; try { c = JSON.parse(texte(p, n)); } catch (e) { return 0; }
+    MAXM = c.max | 0 || MAXM; MAXF = c.file | 0 || MAXF;
+    var pc; try { pc = new RTCPeerConnection({ iceServers: (c.ice || []).map(function (u) { return { urls: String(u) }; }) }); } catch (e) { return 0; }
+    window.__cf_lien_ouvertures += 1;
+    // RONDE-15a : les écouteurs tiennent leur connexion (`r`) : une connexion fermée en quittant ne touche jamais la suivante
+    var r = rtc = { pc: pc, hote: !!hote, local: null, pris: false, ouverts: 0, etat: 0, rtt: -1, rtts: [], depuis: {}, echos: 0, pings: c.pings | 0 || 5,
+      imite: Array.isArray(c.reseau) ? c.reseau : null, derniere: 0, collecte: c.collecte || 3000, coupe: false,
+      adresses: [], mid: "0", debut: 0, numero: 100, relance: c.relance || 1000, patience: (c.patience || [])[hote ? 0 : 1] || 180000, provisoire: false };
+    var m = window.__cf_lien_rtc = { collecteMs: null, allerRetourMs: null, etat: "collecte", sdpLocal: 0, vus: {}, premierMs: {}, pris: null, parDelai: null, apres: null, relances: 0 };
+    // pour l'outil : les genres des candidats collectés (vus un à un, puis dans la description prise), jamais une adresse
+    var genres = function (sdp) { var g = {}; (sdp.match(/ typ [a-z]+/g) || []).forEach(function (x) { x = x.slice(5); g[x] = (g[x] || 0) + 1; }); return g; };
+    var tc = performance.now();
+    pc.addEventListener("icecandidate", function (e) {
+      if (!e.candidate || !e.candidate.candidate) return;
+      var g = (/ typ ([a-z]+)/.exec(e.candidate.candidate) || [0, "?"])[1];
+      m.vus[g] = (m.vus[g] || 0) + 1;
+      if (m.premierMs[g] === undefined) m.premierMs[g] = Math.round(performance.now() - tc);
+    });
+    rtc.t = pc.createDataChannel("t", { negotiated: true, id: 0, ordered: false, maxRetransmits: 0 });
+    rtc.s = pc.createDataChannel("s", { negotiated: true, id: 1, ordered: true });
+    [rtc.t, rtc.s].forEach(function (ch, i) {
+      ch.binaryType = "arraybuffer";
+      ch.onopen = function () { if (r.coupe) return; if (++r.ouverts === 2) { r.etat = 1; m.etat = "ouvert"; attente(false); echos(); } };
+      ch.onclose = function () { if (r.etat < 2) { r.etat = 2; m.etat = "tombée"; } };
+      ch.onmessage = function (ev) { if (!r.coupe) recu(i + 1, ev.data); };
+    });
+    function tomber() { if (r.etat < 2) { r.etat = 2; m.etat = "tombée"; } }
+    // SORTIE-02 (ADR-063 amendé) : entre deux box, l'invitée frappe à une porte fermée : celle de l'hôte ne laisse entrer que
+    // ce qu'il attend, et il n'attend rien avant d'avoir collé le code. Le navigateur abandonne après 15 s. Ce n'est pas
+    // une fin tant que les canaux ne se sont jamais ouverts : la page redonne les adresses de l'autre et frappe de nouveau,
+    // le temps de la patience (table lien.rtc). Chacune sous un numéro neuf : une adresse redonnée à l'identique est
+    // ignorée (mesuré : la connexion restait `failed`, plus rien ne partait, et la box de l'invitée se refermait à son tour).
+    // La poignée de main chiffrée abandonnée, elle, l'est pour de bon : plus rien ne la relance (lue sur son transport, le
+    // chemin pouvant être coupé au même moment).
+    function morte() {
+      var d = pc.sctp && pc.sctp.transport, ice = pc.iceConnectionState;
+      return !!(d && d.state === "failed") || (pc.connectionState === "failed" && (ice === "connected" || ice === "completed"));
+    }
+    pc.onconnectionstatechange = function () {
+      var c = pc.connectionState;
+      if (c === "closed" || (c === "failed" && !r.provisoire && (r.ouverts || !r.adresses.length || morte()))) tomber();
+    };
+    // SORTIE-02 (ADR-063 amendé) : l'invitation porte la porte que la box de l'hôte a ouverte vers le serveur de traversée. Le
+    // navigateur cesse de l'entretenir après deux minutes ; une box qui l'oublie peut en donner une autre, et le code ne relie
+    // plus. Tant qu'il attend ce code, l'hôte pose donc une réponse provisoire dont la seule adresse est ce serveur, en
+    // chiffres (lien.rtc.garde) : ses sondes sortent par la même porte et la box la garde. La vraie réponse la remplace ; un
+    // navigateur qui ne connaît pas la réponse provisoire attend comme avant.
+    r.garder = function () {
+      var a = /^(\d+\.\d+\.\d+\.\d+):(\d+)$/.exec(c.garde || "");
+      if (!a || r.coupe || r.etat || r.adresses.length) return;
+      r.provisoire = true;
+      function sonder() {
+        if (r.coupe || r.etat || !r.provisoire || performance.now() - tc > r.patienceCode) return;
+        m.gardes = (m.gardes || 0) + 1;
+        pc.addIceCandidate({ candidate: "candidate:" + (++r.numero) + " 1 udp 2130706431 " + a[1] + " " + a[2] + " typ host", sdpMid: "0", sdpMLineIndex: 0 }).catch(function () {});
+        setTimeout(sonder, c.gardeTous || 40000);
+      }
+      pc.setRemoteDescription({ type: "pranswer", sdp: ["v=0", "o=- 1 2 IN IP4 127.0.0.1", "s=-", "t=0 0", "a=group:BUNDLE 0", "a=msid-semantic: WMS",
+        "m=application 9 UDP/DTLS/SCTP webrtc-datachannel", "c=IN IP4 0.0.0.0", "a=ice-ufrag:gardelaporte", "a=ice-pwd:gardelaportegardelaporte",
+        "a=fingerprint:sha-256 " + Array(33).join("00:").slice(0, -1), "a=setup:passive", "a=mid:0", "a=sctp-port:5000", "a=max-message-size:262144", ""].join("\r\n") })
+        .then(sonder).catch(function () { r.provisoire = false; });
+    };
+    r.patienceCode = (c.patience || [])[1] || 900000;
+    r.insister = function () {
+      if (r.coupe || r.ouverts || r.etat) return;
+      if (morte()) return tomber();
+      if (pc.connectionState === "failed") {
+        m.relances += 1;
+        r.adresses.forEach(function (a) { pc.addIceCandidate({ candidate: a.replace(/^candidate:\S+/, "candidate:" + (++r.numero)), sdpMid: r.mid, sdpMLineIndex: 0 }).catch(function () {}); });
+      }
+      if (performance.now() - r.debut > r.patience) return tomber();
+      setTimeout(r.insister, r.relance);
+    };
+    r.collecter = function () {
+      var t0 = performance.now(), fini = false;
+      tc = t0;
+      function prendre(parDelai) {
+        if (fini) return; fini = true; r.local = pc.localDescription ? pc.localDescription.sdp : ""; m.collecteMs = Math.round(performance.now() - t0); m.sdpLocal = r.local.length;
+        m.pris = genres(r.local); m.parDelai = !!parDelai; m.icePris = pc.iceConnectionState;
+        if (hote) setTimeout(r.garder, c.gardeDes || 45000);
+        setTimeout(function () { m.apres = genres(pc.localDescription ? pc.localDescription.sdp : ""); }, 3000);
+      }
+      if (pc.iceGatheringState === "complete") return prendre(false);
+      pc.addEventListener("icegatheringstatechange", function () { if (pc.iceGatheringState === "complete") prendre(false); });
+      setTimeout(function () { prendre(true); }, r.collecte);
+    };
+    r.echec = function () { r.etat = 3; m.etat = "échec"; };
+    if (hote) pc.createOffer().then(function (d) { return pc.setLocalDescription(d); }).then(r.collecter).catch(r.echec);
+    // pour l'outil, et l'écran de RONDE-15 : donner le code de retour à la page de l'hôte (un texte borné, lu par le jeu)
+    window.cf_lien_donner_code = function (t) { entree = String(t === undefined || t === null ? "" : t).slice(0, 4096); };
+    // pour l'outil : la coupure sèche (la connexion fermée, sans adieu)
+    window.__cf_lien_couper = function () { r.coupe = true; siFermee = null; try { pc.close(); } catch (e) {} };
+    // lu à la demande (une copie toutes les 500 ms arrivait après le départ, que l'outil relève aussitôt)
+    Object.defineProperty(m, "allerRetourMs", { get: function () { return r.rtt >= 0 ? r.rtt : null; } });
+    return 1;
+  };
+  o.env.cf_lien_rtc_distante = function (p, n) {
+    if (!rtc) return;
+    var r = rtc, sdp = texte(p, n), pc = r.pc, pr = pc.setRemoteDescription({ type: r.hote ? "answer" : "offer", sdp: sdp });
+    r.adresses = (sdp.match(/^a=candidate:[^\r\n]+/gm) || []).map(function (a) { return a.slice(2); });
+    r.mid = (/^a=mid:([^\r\n]+)/m.exec(sdp) || [0, "0"])[1];
+    r.provisoire = false;
+    r.debut = performance.now();
+    setTimeout(r.insister, r.relance);
+    if (!rtc.hote) pr = pr.then(function () { return pc.createAnswer(); }).then(function (d) { return pc.setLocalDescription(d); }).then(rtc.collecter);
+    pr.catch(rtc.echec);
+  };
+  o.env.cf_lien_rtc_local_taille = function () { return rtc && rtc.local !== null && !rtc.pris ? new TextEncoder().encode(rtc.local).length : -1; };
+  o.env.cf_lien_rtc_local_lire = function (p) { var b = new TextEncoder().encode(rtc.local); rtc.pris = true; new Uint8Array(wasm_memory.buffer, p, b.length).set(b); };
+  o.env.cf_lien_rtc_etat = function () { return rtc ? rtc.etat : 0; };
+  o.env.cf_lien_rtc_aller_retour = function () { return rtc && rtc.rtt >= 0 ? rtc.rtt : -1; };
+  o.env.cf_lien_entree_taille = function () { return entree === null ? -1 : new TextEncoder().encode(entree).length; };
+  o.env.cf_lien_entree_lire = function (p) { var b = new TextEncoder().encode(entree); entree = null; new Uint8Array(wasm_memory.buffer, p, b.length).set(b); };
+  o.env.cf_lien_publier = function (g, p, n) {
+    var t = texte(p, n);
+    if (g === 1) window.__cf_lien_invitation = t; else if (g === 2) window.__cf_lien_code = t; else if (g === 3) window.__cf_lien_refus = t;
+  };
+  // RONDE-15a : quitter la salle — le canal ou la connexion se ferme (un instant plus tard : l'adieu envoyé juste avant
+  // part encore), la file et les messages préparés se vident ; une autre connexion peut s'ouvrir ensuite
+  o.env.cf_lien_fermer = function () {
+    var vieux = rtc, b = bc;
+    rtc = null; bc = null; file = []; siCachee = null; siFermee = null; entree = null;
+    if (vieux) vieux.coupe = true;
+    setTimeout(function () { try { if (vieux) vieux.pc.close(); if (b) b.close(); } catch (e) {} }, 1000);
+    attente(true);
+  };
+  o.env.cf_lien_envoyer = function (v, p, n) { envoyer(v, oct(p, n)); };
+  o.env.cf_lien_taille = function () { return file.length ? file[0].b.length : -1; };
+  o.env.cf_lien_lire = function (p) { var d = file.shift(); if (d.b.length) new Uint8Array(wasm_memory.buffer, p, d.b.length).set(d.b); return d.v; };
+  o.env.cf_lien_cachee = function () { var r = cache || !!document.hidden; cache = false; return r ? 1 : 0; };
+  o.env.cf_lien_si_cachee = function (p, n) { siCachee = n ? oct(p, n) : null; };
+  o.env.cf_lien_si_fermee = function (p, n) { if (!rtc || !rtc.coupe) siFermee = n ? oct(p, n) : null; };
+  o.env.cf_lien_mesure = function (p, n) { window.__cf_lien = Array.from(new Float64Array(wasm_memory.buffer, p, n)); };
+  o.env.cf_lien_condense = function (pas, hi, lo) {
+    var c = window.__cf_lien_condenses || (window.__cf_lien_condenses = {});
+    c[pas] = ("0000000" + (hi >>> 0).toString(16)).slice(-8) + ("0000000" + (lo >>> 0).toString(16)).slice(-8);
+  };
+} });
+load("cinderfall.wasm?v=b33d32e6e995");
 // WEB-01 (ADR-036) : hors ligne et installable — le service worker garde le jeu après une première visite (sw.js).
 // Seulement en http(s) ; un refus du navigateur ne gêne pas la partie.
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () {
