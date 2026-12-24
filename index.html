@@ -127,13 +127,13 @@
   <div><span data-t="page.copie.code">Tu joues déjà sur la version officielle ? Ce code nous aide à comprendre :</span> <code id="copie-code"></code><button id="copie-cp" type="button" data-t="page.copier_code">Copier le code</button></div>
   <div style="opacity:.7;font-size:14px" data-t="page.droits">© 2026 danmtya-coder — tous droits réservés</div>
 </div>
-<div id="voile" role="dialog" aria-modal="true" aria-labelledby="voile-titre">
+<div id="voile" role="dialog" aria-modal="true" aria-labelledby="voile-titre" tabindex="-1">
   <div class="boite">
     <h2 id="voile-titre"></h2>
     <p id="voile-aide"></p>
     <p id="voile-nav" style="display:none;font-weight:600" data-t="page.voile.firefox">Avec Firefox, cette liaison échoue souvent : ouvre plutôt cette page dans Chrome, Edge ou Safari.</p>
     <textarea id="voile-texte" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
-    <div class="rang"><button id="voile-b0" type="button"></button><button id="voile-b1" type="button" class="vif"></button><button id="voile-b2" type="button"></button><span id="voile-fait" role="status"></span></div>
+    <div class="rang"><button id="voile-b0" type="button"></button><button id="voile-b1" type="button" class="vif"></button><button id="voile-b2" type="button"></button><button id="voile-fermer" type="button"></button><span id="voile-fait" role="status"></span></div>
   </div>
 </div>
 <div id="fige" role="alert">
@@ -278,7 +278,7 @@
   } catch (e) {}
 })();
 </script>
-<script src="mq_js_bundle.js?v=b33d32e6e995"></script>
+<script src="mq_js_bundle.js?v=5be883b1d6c5"></script>
 <script>
 /* SYLVELIGHT © 2026 danmtya-coder — tous droits réservés. ADR-012 : le jeu lit ici l'adresse qui le sert (0 = verrouillé). */
 miniquad_add_plugin({ name: "cf_host", version: 1, register_plugin: function (o) {
@@ -345,10 +345,10 @@ miniquad_add_plugin({ name: "cf_store", version: 1, register_plugin: function (o
 // par U+001F, tous lus dans sa table de libellés) et lit ce qui a été collé. Mode 1 : donner un texte (Copier, Partager
 // — la feuille du système —, Fermer) ; mode 2 : en recevoir un (Coller, Reprendre, Annuler). Rien ne part de la page :
 // copier, partager et coller sont des gestes du joueur. État : −1 pas de voile, 0 ouvert, 1 validé, 2 refermé.
-// RONDE-15a (ADR-064) : mode 3, inviter — le champ montre l'invitation (Copier, Partager) et reçoit, dans le même champ,
-// le code de retour de l'amie (Coller, Relier ; Annuler) ; ses deux boutons de plus (b3, b4) suivent le mot « fait ».
+// ACCUEIL-01 (dernier contrôle) : un champ après le mot « fait » fait paraître « Fermer » (les deux voiles de l'hôte, qui
+// s'ouvraient l'un l'autre : au doigt, sans Échap, on n'en sortait pas).
 miniquad_add_plugin({ name: "cf_voile", version: 1, register_plugin: function (o) {
-  var buf = "", etat = -1, colle = "", MAX = 524289;
+  var buf = "", etat = -1, colle = "", ouvert = 0, MAX = 524289;
   function el(id) { return document.getElementById(id); }
   function fermer(e) {
     etat = e;
@@ -397,7 +397,11 @@ miniquad_add_plugin({ name: "cf_voile", version: 1, register_plugin: function (o
       try { navigator.share({ text: ta.value }).catch(function () {}); } catch (x) {}
     };
     b[2].onclick = function () { if (inviter) { colle = ""; fermer(1); } else fermer(code ? 3 : 2); };
-    etat = 0; v.className = "on";
+    var clore = el("voile-fermer");
+    clore.textContent = f[7] || ""; clore.style.display = f[7] ? "" : "none"; clore.onclick = function () { fermer(2); };
+    etat = 0; v.className = "on"; ouvert = performance.now();
+    // au clavier, la toile gardait le focus : ni Tab ni Échap n'arrivaient au voile. Le premier bouton qui répond le prend
+    for (i = 0; i < 3; i++) if (b[i].style.display !== "none" && !b[i].disabled) { try { b[i].focus(); } catch (x) {} break; }
   };
   // RONDE-15a (correction C) : le jeu referme le voile de lui-même (les canaux se sont ouverts)
   o.env.cf_voile_fermer = function () { if (etat === 0) fermer(2); };
@@ -409,7 +413,18 @@ miniquad_add_plugin({ name: "cf_voile", version: 1, register_plugin: function (o
   try {
     var ta = el("voile-texte");
     ["paste", "copy", "cut"].forEach(function (n) { ta.addEventListener(n, function (e) { e.stopPropagation(); }); });
-    el("voile").addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape" && etat === 0) fermer(2); });
+    el("voile").addEventListener("keydown", function (e) {
+      e.stopPropagation(); if (e.key === "Escape" && etat === 0) fermer(2);
+      // Tab reste dans le voile : du dernier bouton au premier, jamais sur la toile derrière lui
+      if (e.key !== "Tab") return;
+      var q = Array.prototype.filter.call(el("voile").querySelectorAll("textarea, button"), function (x) { return x.offsetParent && !x.disabled; });
+      e.preventDefault(); if (q.length) q[(q.indexOf(document.activeElement) + (e.shiftKey ? q.length - 1 : 1) + q.length) % q.length].focus();
+    });
+    // une touche tenue quand le voile s'ouvre se lève ici : la toile l'apprend, sinon ma Lueur courrait toute seule, la nuit venue
+    el("voile").addEventListener("keyup", function (e) { var c = el("glcanvas"); if (c && c.onkeyup) c.onkeyup(e); });
+    // un doigt qui tape deux fois pressait, du second coup, le bouton du voile venu dessous (l'invitation revenait, le code se
+    // refermait) : 0,4 s, comme dans la salle (`Salle::appui_compte`) ; une touche du clavier (detail 0) passe
+    el("voile").addEventListener("click", function (e) { if (e.detail > 0 && performance.now() - ouvert < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
   } catch (e) {}
 } });
 // ADR-017 : le jour UTC (Nuit du jour), la requête du lien et l'adresse de base pour écrire les liens
@@ -425,6 +440,66 @@ miniquad_add_plugin({ name: "cf_link", version: 1, register_plugin: function (o)
   o.env.cf_qs_at = function (i) { return qs.charCodeAt(i) | 0; };
   o.env.cf_base_len = function () { return base.length; };
   o.env.cf_base_at = function (i) { return base.charCodeAt(i) | 0; };
+} });
+// ACCUEIL-02 (B2) : « Partager » de l'écran de fin. Le jeu donne le texte au relâché (la feuille de partage ne s'ouvre pas sur
+// un appui) et apprend ce que la page en a fait (cf_partage_issue) : 0 rien, 1 en cours, 2 copié, 3 partagé, 4 la feuille
+// refermée sans partager, 5 le navigateur a tout refusé ; de 2 à 5, lu une seule fois. Au téléphone, la feuille du
+// système, sinon le presse-papiers. Rien n'est retenu : le même texte demandé deux fois part deux fois.
+miniquad_add_plugin({ name: "cf_partage", version: 1, register_plugin: function (o) {
+  var issue = 0, tour = 0;
+  o.env.cf_partage_issue = function () { var k = issue; if (k > 1) issue = 0; return k; };
+  o.env.cf_partage = function (p, n) {
+    var t = "", moi = ++tour;
+    function dire(k) { if (moi === tour) issue = k; }
+    // la copie d'avant, là où le presse-papiers du navigateur manque ou refuse : un champ qu'on ne voit pas
+    function vieux() {
+      var fait = false;
+      try {
+        var a = document.createElement("textarea"), avant = document.activeElement;
+        a.value = t; a.readOnly = true; a.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(a); a.select();
+        fait = !!document.execCommand("copy");
+        a.remove();
+        if (avant && avant.focus) avant.focus();
+      } catch (e) {}
+      dire(fait ? 2 : 5);
+    }
+    function copier() { try { navigator.clipboard.writeText(t).then(function () { dire(2); }, vieux); } catch (e) { vieux(); } }
+    issue = 1;
+    try {
+      t = new TextDecoder().decode(new Uint8Array(wasm_memory.buffer, p, n));
+      if (navigator.share && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+        navigator.share({ text: t }).then(function () { dire(3); }, function (e) { if (e && e.name === "AbortError") dire(4); else copier(); });
+        return;
+      }
+    } catch (e) {}
+    copier();
+  };
+} });
+// ACCUEIL-02 (B11) : l'écran du téléphone reste allumé dans la salle et pendant la nuit. Le jeu dit à chaque image s'il le faut (1)
+// ou non (0) ; la page le demande au navigateur, le lui rend, et le redemande à son retour : une page cachée le perd. Refusé, elle
+// le redemande au geste suivant, deux fois au plus (un téléphone peut n'accorder la première demande qu'après un geste fini).
+// Absent ou refusé : rien ne change, rien ne se dit. window.__cf_allume : 1 tant que le navigateur le tient (lu par les essais).
+miniquad_add_plugin({ name: "cf_allume", version: 1, register_plugin: function (o) {
+  var voulu = false, verrou = null, demande = false, reste = 0;
+  function rien() {}
+  function tenu(v) { verrou = v; window.__cf_allume = v ? 1 : 0; }
+  function suivre() {
+    if (verrou && !voulu) { var v = verrou; tenu(null); try { v.release().then(rien, rien); } catch (e) {} }
+    if (!voulu || verrou || demande || !reste || document.hidden) return;
+    reste -= 1; demande = true;
+    try {
+      navigator.wakeLock.request("screen").then(function (v) {
+        demande = false; tenu(v);
+        v.addEventListener("release", function () { if (verrou === v) tenu(null); });
+        suivre();
+      }, function () { demande = false; });
+    } catch (e) { demande = false; }
+  }
+  function encore() { reste = 3; suivre(); }
+  document.addEventListener("visibilitychange", encore);
+  window.addEventListener("touchend", suivre, true);
+  o.env.cf_allume = function (n) { if (voulu !== (n === 1)) { voulu = n === 1; encore(); } };
 } });
 // PART-01 (ADR-051) : l'image de la nuit. Le jeu remet un PNG (pointeur et longueur dans sa mémoire) et son nom ; la
 // page en fait un fichier : la feuille de partage au téléphone quand le navigateur sait partager un fichier, sinon un
@@ -633,6 +708,60 @@ miniquad_add_plugin({ name: "cf_lien", version: 1, register_plugin: function (o)
   // pour la lire, sauf si une liaison est en cours. L'invitée qui attend encore (ses canaux jamais ouverts) la lit aussi :
   // c'est la nouvelle invitation que l'hôte lui envoie quand la première n'a pas marché
   try { window.addEventListener("hashchange", function () { if (!bc && (!rtc || (!rtc.hote && !rtc.ouverts)) && /[#&]o=/.test(location.hash)) location.reload(); }); } catch (e) {}
+  // ACCUEIL-02 (B1, ADR-064 amendé) : l'invitation rouverte dans un second onglet. La page ouverte par une invitation demande
+  // aux autres onglets de cet appareil si l'un d'eux tient déjà celle-là. Trois mots, rien d'autre : « q » (qui la tient ?),
+  // « r » (moi ; 0 rien donné, 1 mon code est donné, 2 reliée ou dans la nuit), « l » (je la prends). L'empreinte de
+  // l'invitation, jamais son contenu, et un numéro tiré au sort par page. Un onglet caché ne peint plus : la page répond
+  // et lâche elle-même, le jeu l'apprend à son image suivante. Tout message est tenu pour hostile (taille, forme,
+  // empreinte) ; le pire qu'il puisse faire est de clore une liaison qui n'a pas encore abouti, jamais une nuit.
+  var ong = null, MOT = /^([qrl])\.([0-9a-f]{16})\.([0-9a-f]{16})(?:\.([012]))?$/, REPONSE = 400;
+  window.__cf_lien_onglets = 0;
+  function hex(n) { return ("0000000" + (n >>> 0).toString(16)).slice(-8); }
+  // (une liaison qui s'est ouverte compte jusqu'à ce que le jeu rende la main : tombée depuis, la nuit continue peut-être seule)
+  function tient() { return !rtc ? 0 : rtc.ouverts ? 2 : rtc.donne && !rtc.coupe && !rtc.etat ? 1 : 0; }
+  function dire(mot, id, etat) { try { ong.ch.postMessage(mot + "." + ong.cle + "." + id + (etat === undefined ? "" : "." + etat)); } catch (e) {} }
+  function noter(n) { ong.lu = window.__cf_lien_onglet = n; }
+  // la question, puis la plus forte réponse arrivée en REPONSE ms. Si personne n'a rien donné, je prends la main
+  function attendre(prise) {
+    var o = ong;
+    o.mieux = -1; o.prise = prise; noter(-1);
+    dire(prise ? "l" : "q", o.id);
+    setTimeout(function () { setTimeout(function () {
+      if (ong !== o || o.lu !== -1) return;
+      if (!prise && o.mieux === 0) dire("l", o.id);
+      noter(Math.max(0, o.mieux));
+    }, 0); }, REPONSE);
+  }
+  function fermer_onglet() { if (ong) { try { ong.ch.close(); } catch (e) {} } ong = null; }
+  function onglet_recu(ev) {
+    var d = ev.data, m = ong && typeof d === "string" && d.length <= 40 && MOT.exec(d);
+    if (!m || m[2] !== ong.cle || (m[1] === "r") !== (m[4] !== undefined)) return;
+    if (m[1] === "r") {
+      // une réponse à ma question, tant que je l'attends ; à « je la prends », seule une liaison ouverte refuse
+      if (m[3] === ong.id && ong.lu === -1 && (!ong.prise || m[4] === "2")) ong.mieux = Math.max(ong.mieux, +m[4]);
+      return;
+    }
+    if (m[3] === ong.id) return;
+    // deux pages ouvertes au même instant : une seule répond (le plus petit numéro), l'autre prend la main
+    if (m[1] === "q") { if (ong.lu !== -1 || ong.id < m[3]) dire("r", m[3], tient()); return; }
+    if (tient() === 2) { dire("r", m[3], 2); return; }
+    if (rtc) { rtc.coupe = true; siCachee = null; siFermee = null; try { rtc.pc.close(); } catch (e) {} }
+    window.__cf_lien_lache = 1;
+    fermer_onglet();
+  }
+  o.env.cf_lien_onglet = function (hi, lo) {
+    fermer_onglet();
+    window.__cf_lien_lache = 0;
+    if (!(hi | lo) || typeof BroadcastChannel !== "function") return;
+    try { ong = { ch: new BroadcastChannel("cf_onglets"), cle: hex(hi) + hex(lo), id: hex(Math.random() * 4294967296) + hex(Math.random() * 4294967296), lu: 0 }; } catch (e) { return; }
+    window.__cf_lien_onglets += 1;
+    ong.ch.onmessage = onglet_recu;
+    attendre(false);
+  };
+  o.env.cf_lien_onglet_lu = function () { return ong ? ong.lu : 0; };
+  // « Rejoindre » (0) : les autres lâchent, sans attendre ; « Continuer ici » (1) : l'autre lâche, ou dit qu'il est déjà relié
+  o.env.cf_lien_onglet_prendre = function (attends) { if (ong) { if (attends) attendre(true); else dire("l", ong.id); } };
+  o.env.cf_lien_onglet_lache = function () { var l = window.__cf_lien_lache; window.__cf_lien_lache = 0; return l ? 1 : 0; };
   o.env.cf_lien_regler = function (p, n) {
     try { var c = JSON.parse(texte(p, n)); MAXM = c.max | 0 || MAXM; MAXF = c.file | 0 || MAXF; } catch (e) {}
   };
@@ -787,6 +916,7 @@ miniquad_add_plugin({ name: "cf_lien", version: 1, register_plugin: function (o)
   o.env.cf_lien_publier = function (g, p, n) {
     var t = texte(p, n);
     if (g === 1) window.__cf_lien_invitation = t; else if (g === 2) window.__cf_lien_code = t; else if (g === 3) window.__cf_lien_refus = t;
+    if (g === 2 && rtc) rtc.donne = true;
   };
   // RONDE-15a : quitter la salle — le canal ou la connexion se ferme (un instant plus tard : l'adieu envoyé juste avant
   // part encore), la file et les messages préparés se vident ; une autre connexion peut s'ouvrir ensuite
@@ -809,7 +939,7 @@ miniquad_add_plugin({ name: "cf_lien", version: 1, register_plugin: function (o)
     c[pas] = ("0000000" + (hi >>> 0).toString(16)).slice(-8) + ("0000000" + (lo >>> 0).toString(16)).slice(-8);
   };
 } });
-load("cinderfall.wasm?v=b33d32e6e995");
+load("cinderfall.wasm?v=5be883b1d6c5");
 // WEB-01 (ADR-036) : hors ligne et installable — le service worker garde le jeu après une première visite (sw.js).
 // Seulement en http(s) ; un refus du navigateur ne gêne pas la partie.
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () {
@@ -838,21 +968,6 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.
     ["gesturestart", "gesturechange", "gestureend", "dblclick"].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
     document.addEventListener("touchmove", function (e) { if (e.cancelable && !auVoile(e)) e.preventDefault(); }, { passive: false });
   } catch (e) {}
-})();
-// « Partager » (écran de fin) : le jeu dépose un texte court (graine, score) dans le presse-papiers de miniquad ; on le
-// recopie aussitôt dans celui du navigateur (le clic ou la touche vient d'avoir lieu : c'est bien un geste du joueur).
-(function () {
-  var last = null;
-  setInterval(function () {
-    var t = window.clipboard;
-    if (t && t !== last) {
-      last = t;
-      var copy = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {}); };
-      // ADR-028 : sur un téléphone, la feuille de partage du système (messages, applications) ; sinon le presse-papiers
-      var phone = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-      if (phone && navigator.share) navigator.share({ text: t }).catch(copy); else copy();
-    }
-  }, 150);
 })();
 </script>
 </body>

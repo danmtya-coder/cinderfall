@@ -1,11 +1,13 @@
 /* SYLVELIGHT — service worker (WEB-01, ADR-036). Gabarit : tools/_sw-rust.js y inscrit la version et la liste.
    Le jeu se lance hors ligne après une première visite, et personne ne reste bloqué sur une vieille version :
    - la page est demandée au réseau d'abord ; le cache ne sert que sans réseau (ou réseau trop lent) ;
+   - et elle est revalidée à chaque ouverture : l'hébergeur la laisse dix minutes au cache du navigateur, qui rendait encore
+     l'ancienne version juste après une publication (ACCUEIL-01) ;
    - le WebAssembly et le chargeur ont une adresse versionnée (?v=…) : le cache ne rend que l'adresse exacte, donc
      jamais un binaire d'une version avec la page d'une autre ;
    - rien n'est mis en cache hors de l'installation, et l'installation échoue en entier si un seul fichier manque :
      un chargement raté n'est jamais gardé. */
-const V = 'sylve-57f9ae51a7da', ASSETS = ["cinderfall.wasm?v=b33d32e6e995","icon-180.png","icon-192.png","icon-512.png","icon.svg","./","manifest-en.webmanifest","manifest.webmanifest","mq_js_bundle.js?v=b33d32e6e995","rust/"];
+const V = 'sylve-9a0ea5911fa7', ASSETS = ["cinderfall.wasm?v=5be883b1d6c5","icon-180.png","icon-192.png","icon-512.png","icon.svg","./","manifest-en.webmanifest","manifest.webmanifest","mq_js_bundle.js?v=5be883b1d6c5","rust/"];
 const ATTENTE_MS = 4000; // réseau muet : au-delà, la page gardée en cache démarre le jeu
 const RACINE = new URL('./', location).pathname;
 // les pages du site : la racine (le jeu) et /rust/ (l'ancienne adresse, qui renvoie à la racine avec sa requête)
@@ -38,7 +40,8 @@ function page(r, cle) {
     let fini = false;
     const une = x => { if (!fini) { fini = true; rendre(x); } };
     const t = setTimeout(() => gardee().then(hit => { if (hit) une(hit); }), ATTENTE_MS);
-    fetch(r).then(res => { clearTimeout(t); if (res && res.ok) une(res); else gardee().then(hit => une(hit || res)); },
+    // par son adresse : l'ordre de revalider ne se pose pas partout sur une requête de navigation ; une redirection reste la sienne
+    fetch(r.url, { cache: 'no-cache', redirect: 'manual' }).then(res => { clearTimeout(t); if (res && res.ok) une(res); else gardee().then(hit => une(hit || res)); },
       () => { clearTimeout(t); gardee().then(hit => une(hit || Response.error())); });
   });
 }
