@@ -7,7 +7,7 @@
      jamais un binaire d'une version avec la page d'une autre ;
    - rien n'est mis en cache hors de l'installation, et l'installation échoue en entier si un seul fichier manque :
      un chargement raté n'est jamais gardé. */
-const V = 'sylve-39c18721a8ac', ASSETS = ["cinderfall.wasm?v=01e81faabdfa","icon-180.png","icon-192.png","icon-512.png","icon.svg","./","manifest-en.webmanifest","manifest.webmanifest","mq_js_bundle.js?v=01e81faabdfa","rust/"];
+const V = 'sylve-a6bc851d5233', ASSETS = ["cinderfall.wasm?v=131ead05fb6e","icon-180.png","icon-192.png","icon-512.png","icon.svg","./","manifest-en.webmanifest","manifest.webmanifest","mq_js_bundle.js?v=131ead05fb6e","rust/"];
 const ATTENTE_MS = 4000; // réseau muet : au-delà, la page gardée en cache démarre le jeu
 const RACINE = new URL('./', location).pathname;
 // les pages du site : la racine (le jeu) et /rust/ (l'ancienne adresse, qui renvoie à la racine avec sa requête)
