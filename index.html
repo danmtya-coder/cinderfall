@@ -278,7 +278,7 @@
   } catch (e) {}
 })();
 </script>
-<script src="mq_js_bundle.js?v=131ead05fb6e"></script>
+<script src="mq_js_bundle.js?v=dc63b370c587"></script>
 <script>
 /* SYLVELIGHT © 2026 danmtya-coder — tous droits réservés. ADR-012 : le jeu lit ici l'adresse qui le sert (0 = verrouillé). */
 miniquad_add_plugin({ name: "cf_host", version: 1, register_plugin: function (o) {
@@ -632,8 +632,13 @@ miniquad_add_plugin({ name: "cf_view", version: 1, register_plugin: function (o)
   };
   // TEL-02 : la zone utile et les boutons de l'écran (px logiques), pour la fumée : window.__cf_ui
   var ui = null;
-  o.env.cf_ui_vider = function (x, y, w, h) { ui = { zone: [x, y, w, h], boutons: [] }; };
+  o.env.cf_ui_vider = function (x, y, w, h) { ui = { zone: [x, y, w, h], boutons: [], noms: {} }; };
   o.env.cf_ui_bouton = function (x, y, w, h) { if (ui) ui.boutons.push([x, y, w, h]); };
+  // IMG-04b : le nom de ceux de l'écran-titre (titre.rs, NOMS), puis les lignes des réglages : ui.noms.jouer, ui.noms["reglage.0"] ; la nuit, le bouton du Follet
+  o.env.cf_ui_nom = function (n, x, y, w, h) {
+    var noms = ["jouer", "plusieurs", "nuits", "carnet", "reglages", "lisiere", "tourbiere", "autre", "elle", "follet"];
+    if (ui) ui.noms[noms[n] || "reglage." + (n - noms.length)] = [x, y, w, h];
+  };
   // CMD-02 : les ouvrages de la partie (Ruches, tourelles, tourelles étouffées ; CMD-03 : leurs niveaux montés), pour la
   // fumée : window.__cf_ouvrages
   o.env.cf_ouvrages = function (r, t, e, n) { window.__cf_ouvrages = { ruches: r, tourelles: t, etouffees: e, niveaux: n }; };
@@ -939,7 +944,7 @@ miniquad_add_plugin({ name: "cf_lien", version: 1, register_plugin: function (o)
     c[pas] = ("0000000" + (hi >>> 0).toString(16)).slice(-8) + ("0000000" + (lo >>> 0).toString(16)).slice(-8);
   };
 } });
-load("cinderfall.wasm?v=131ead05fb6e");
+load("cinderfall.wasm?v=dc63b370c587");
 // WEB-01 (ADR-036) : hors ligne et installable — le service worker garde le jeu après une première visite (sw.js).
 // Seulement en http(s) ; un refus du navigateur ne gêne pas la partie.
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () {
