@@ -111,6 +111,8 @@ const version=2,canvas=document.querySelector("#glcanvas");var gl,wasm_memory,an
   };
 })();
 
+;importObject.env.glDepthMask = importObject.env.glDepthMask || function (ecrit) { gl.depthMask(!!ecrit); };
+
 ;(function () {
   var etat = window.__sylveSon;
   if (!etat || typeof miniquad_add_plugin !== 'function') return;
