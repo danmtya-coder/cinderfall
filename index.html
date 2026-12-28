@@ -182,6 +182,8 @@
 (function () {
   function famille(ua) { return /Edg\//.test(ua) ? "E" : /Firefox\//.test(ua) ? "F" : /Chrome\//.test(ua) ? "C" : /Safari\//.test(ua) ? "S" : "X"; }
   function empreinte(m) {
+    // PANNE-01 : le jeu dit lui-même l'empreinte de l'endroit (tools/code-panne.js la relit)
+    var lieu = /~([0-9a-f]{6})~/.exec(String(m || "")); if (lieu) return lieu[1];
     var t = String(m || "").replace(/[A-Za-z]:[\\\/][^\s)]*|\/[^\s)]*/g, "").replace(/[0-9]+/g, "").slice(0, 200), h = 2166136261;
     for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return ("000000" + (h % 16777216).toString(16)).slice(-6);
@@ -249,7 +251,7 @@
   var ce = console.error;
   console.error = function () {
     var m = Array.prototype.join.call(arguments, " ");
-    if (/panicked at|RuntimeError|unreachable|CompileError|LinkError/.test(m)) suspect("P", m);
+    if (/panique:|panicked at|RuntimeError|unreachable|CompileError|LinkError/.test(m)) suspect("P", m);
     // WEB-01 : le jeu n'est jamais arrivé (réseau coupé et cache incomplet, fichier absent) — le chargeur ne fait que
     // journaliser l'erreur ; sans ceci, « La Sylve s'éveille… » resterait à l'écran pour toujours
     else if (last === 0 && (arguments[0] instanceof Error || /TypeError|NetworkError|Failed to fetch|Load failed/.test(m))) suspect("N", m);
@@ -278,7 +280,7 @@
   } catch (e) {}
 })();
 </script>
-<script src="mq_js_bundle.js?v=7786743d3f9a"></script>
+<script src="mq_js_bundle.js?v=1fc3585f4696"></script>
 <script>
 /* SYLVELIGHT © 2026 danmtya-coder — tous droits réservés. ADR-012 : le jeu lit ici l'adresse qui le sert (0 = verrouillé). */
 miniquad_add_plugin({ name: "cf_host", version: 1, register_plugin: function (o) {
@@ -944,7 +946,7 @@ miniquad_add_plugin({ name: "cf_lien", version: 1, register_plugin: function (o)
     c[pas] = ("0000000" + (hi >>> 0).toString(16)).slice(-8) + ("0000000" + (lo >>> 0).toString(16)).slice(-8);
   };
 } });
-load("cinderfall.wasm?v=7786743d3f9a");
+load("cinderfall.wasm?v=1fc3585f4696");
 // WEB-01 (ADR-036) : hors ligne et installable — le service worker garde le jeu après une première visite (sw.js).
 // Seulement en http(s) ; un refus du navigateur ne gêne pas la partie.
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () {
